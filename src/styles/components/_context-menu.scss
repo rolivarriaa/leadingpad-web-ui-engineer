@@ -1,0 +1,64 @@
+@use '../base/variables' as *;
+
+.context-menu {
+  position: relative;
+  display: inline-block;
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    color: $color-text-muted;
+    border-radius: $radius-sm;
+    font-size: 1rem;
+
+    &:hover {
+      background-color: #f3f4f6;
+      color: $color-text-primary;
+    }
+  }
+
+  &__dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    background: $color-white;
+    border-radius: $radius-md;
+    box-shadow: $shadow-dropdown;
+    min-width: 200px;
+    z-index: 100;
+    overflow: hidden;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    color: $color-primary;
+    width: 100%;
+    text-align: left;
+    transition: background-color 0.15s;
+
+    &:hover {
+      background-color: #f9fafb;
+    }
+
+    .icon {
+      font-size: 1rem;
+      color: $color-primary;
+    }
+
+    &--accent {
+      color: $color-success-text;
+
+      .icon {
+        color: $color-success-text;
+      }
+    }
+  }
+}

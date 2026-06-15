@@ -1,0 +1,42 @@
+@use '../base/variables' as *;
+
+.search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  &__icon {
+    position: absolute;
+    left: 0.75rem;
+    color: $color-text-light;
+    font-size: 0.8rem;
+    pointer-events: none;
+  }
+
+  &__input {
+    padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    font-size: 0.875rem;
+    color: $color-text-secondary;
+    width: 260px;
+    background: $color-white;
+    transition: border-color 0.2s;
+
+    &:focus {
+      border-color: $color-primary;
+    }
+
+    &::placeholder {
+      color: $color-text-light;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+      width: 180px;
+    }
+
+    @media (max-width: $breakpoint-mobile-sm) {
+      width: 140px;
+    }
+  }
+}

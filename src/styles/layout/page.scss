@@ -1,0 +1,38 @@
+@use '../base/variables' as *;
+
+.app {
+  min-height: 100vh;
+  background-color: $color-bg;
+  padding: 2rem;
+
+  @media (max-width: $breakpoint-mobile) {
+    padding: 1rem;
+  }
+
+  @media (max-width: $breakpoint-mobile-sm) {
+    padding: 0.5rem;
+  }
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  &__title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: $color-text-muted;
+    margin-bottom: 1rem;
+  }
+
+  &__content {
+    background: $color-white;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-card;
+    overflow: hidden;
+
+    @media (max-width: $breakpoint-mobile-sm) {
+      border-radius: $radius-md;
+    }
+  }
+}

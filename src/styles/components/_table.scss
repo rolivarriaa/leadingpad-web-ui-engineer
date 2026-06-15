@@ -1,0 +1,227 @@
+@use '../base/variables' as *;
+
+.table-container {
+  position: relative;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  @media (max-width: $breakpoint-mobile) {
+    margin-top: 64px;
+  }
+}
+
+.table {
+  width: 100%;
+  min-width: 700px;
+  
+
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid $color-border-light;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background-color: #f9fafb;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    @media (max-width: $breakpoint-mobile) {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 100;
+      border-radius: 0;
+    }
+
+
+    &-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+  }
+
+  &__filter-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    color: $color-text-muted;
+    flex-shrink: 0;
+
+    &:hover {
+      background-color: #f9fafb;
+    }
+  }
+
+  &__head {
+    background-color: #f9fafb;
+    border-bottom: 1px solid $color-border;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+  }
+
+  &__row {
+    border-bottom: 1px solid $color-border-light;
+    transition: background-color 0.15s;
+
+    &--header {
+      background-color: #f9fafb;
+    }
+
+    &--body:hover {
+      background-color: #f9fafb;
+    }
+
+    &--selected {
+      background-color: $color-primary-light;
+    }
+  }
+
+  &__cell {
+    padding: 0.875rem 1rem;
+    font-size: 0.875rem;
+    color: $color-text-secondary;
+    white-space: nowrap;
+    text-align: left;
+
+    &--header {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: $color-text-muted;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    &--sortable {
+      cursor: pointer;
+      user-select: none;
+
+      &:hover {
+        color: $color-text-primary;
+      }
+    }
+
+    &--checkbox {
+      width: 40px;
+      text-align: center;
+    }
+
+    &--edit {
+      width: 40px;
+      text-align: center;
+    }
+
+    &--name {
+      min-width: 160px;
+    }
+
+    &--description {
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: $color-text-muted;
+    }
+
+    &--balance {
+      font-weight: 600;
+    }
+
+    &--positive {
+      color: $color-success-text;
+    }
+
+    &--negative {
+      color: $color-error-text;
+    }
+
+    &--actions {
+      width: 48px;
+      text-align: right;
+    }
+
+  }
+
+  &__sort-icon {
+    font-size: 0.7rem;
+  }
+
+  &__name {
+    display: block;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__sub {
+    display: block;
+    font-size: 0.75rem;
+    color: $color-text-light;
+    margin-top: 2px;
+  }
+
+  &__currency {
+    font-size: 0.7rem;
+    color: $color-text-light;
+    display: block;
+  }
+
+  &__edit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: $radius-sm;
+    color: $color-primary;
+    border: 1px solid $color-primary-border;
+
+    &:hover {
+      background-color: $color-primary-light;
+    }
+  }
+
+  // --- RESPONSIVE ---
+
+  @media (max-width: $breakpoint-tablet) {
+    &__cell--description {
+      display: none;
+    }
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    min-width: 480px;
+
+    &__cell--rate,
+    &__cell--deposit {
+      display: none;
+    }
+
+    &__cell {
+      padding: 0.75rem 0.75rem;
+    }
+  }
+
+  @media (max-width: $breakpoint-mobile-sm) {
+    min-width: 320px;
+
+    &__cell--balance,
+    &__cell--checkbox {
+      display: none;
+    }
+  }
+}
